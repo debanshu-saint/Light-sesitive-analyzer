@@ -1,0 +1,40 @@
+
+# Components Used – Light Sensitive Analyzer
+
+## 1. Arduino Nano
+- Quantity: 1
+- Function: Controls the complete circuit and processes sensor readings.
+
+## 2. LDR (Light Dependent Resistor)
+- Quantity: 1
+- Function: Detects changes in surrounding light intensity.
+
+## 3. 10kΩ Resistor
+- Quantity: 1
+- Function: Forms a voltage divider with the LDR.
+
+## 4. Buzzer
+- Quantity: 1
+- Function: Produces an audible alert when light falls below the threshold.
+
+## 5. Breadboard
+- Quantity: 1
+- Function: Provides a platform for assembling the circuit.
+
+## 6. Jumper Wires
+- Quantity: As required
+- Function: Connect electronic components.
+
+## 7. USB Cable
+- Quantity: 1
+- Function: Powers the Arduino Nano and uploads the program.
+
+## Working Principle
+
+The LDR detects surrounding light and sends an analog signal to the Arduino Nano through pin A0. The Arduino compares the reading with a predefined threshold. When the reading falls below the threshold, the buzzer activates.
+
+## Applications
+- Automatic lighting systems
+- Light-level monitoring
+- Darkness detection
+- Basic security alert systems
