@@ -1,0 +1,110 @@
+# Light Sensitive Analyzer – Complete Build Guide
+
+This guide explains how to assemble, program, and test the Arduino Nano light-sensitive buzzer project.
+
+## 1. Components required
+
+- 1 × Arduino Nano
+- 1 × LDR (light-dependent resistor)
+- 1 × 10 kΩ resistor
+- 1 × buzzer (the sketch below is written for a passive piezo buzzer)
+- 1 × breadboard
+- Male-to-male / male-to-female jumper wires as needed for your board and breadboard
+- 1 × USB cable suitable for your Arduino Nano
+
+## 2. Understand the circuit
+
+The LDR and 10 kΩ resistor form a voltage divider. The shared point between them connects to analog input A0.
+
+### Connections
+
+| Part | Connect to |
+|---|---|
+| Arduino Nano 5V | Breadboard positive rail |
+| Arduino Nano GND | Breadboard ground rail |
+| One LDR leg | Positive (5V) rail |
+| Other LDR leg | A0 junction row |
+| One end of 10 kΩ resistor | Same A0 junction row as the LDR |
+| Other end of 10 kΩ resistor | Ground rail |
+| Passive buzzer + | Arduino D8 |
+| Passive buzzer − | Ground rail |
+
+The A0 junction must contain both the LDR's second leg and one end of the 10 kΩ resistor. The other end of the resistor goes to GND.
+
+**Important:** If your buzzer is a 3-pin module (for example, pins marked S, +, − or SIG, VCC, GND), do not assume its pinout is the same as a 2-pin buzzer. Follow the labels printed on the module and its documentation. The code in this package assumes a 2-pin passive piezo buzzer connected between D8 and GND. If your part is an active buzzer or a 3-pin module, its wiring/code may need a small change.
+
+## 3. Assemble the circuit step by step
+
+1. Unplug the USB cable from the Arduino before wiring.
+2. Place the Arduino Nano and breadboard on a flat, dry surface.
+3. Connect Nano **5V** to the breadboard positive rail.
+4. Connect Nano **GND** to the breadboard ground rail.
+5. Insert the LDR so its two legs are in separate breadboard rows.
+6. Connect one LDR leg to the positive (5V) rail.
+7. Connect the LDR's other leg to an unused row. This row is the **A0 junction**.
+8. Connect a jumper wire from that same A0 junction row to Nano **A0**.
+9. Insert the 10 kΩ resistor with its two leads in separate rows.
+10. Connect one resistor lead to the A0 junction row.
+11. Connect the resistor's other lead to the ground rail.
+12. Connect the passive buzzer's positive lead to Nano **D8**.
+13. Connect the buzzer's negative lead to the ground rail.
+14. Check every connection against the table before plugging in USB.
+
+Breadboard holes in the same connected strip/rail are electrically joined. Check your breadboard's layout; the long power rails may be split in the middle on some boards.
+
+## 4. Arduino code
+
+Open `light_detection_alarm.ino` from this package and upload it to the Nano.
+
+The sketch:
+- Reads the LDR through A0.
+- Prints the reading in the Serial Monitor.
+- Sounds the passive buzzer when the reading is below the threshold.
+- Stops the buzzer when the reading is at or above the threshold.
+
+The starting threshold is 500. Your actual readings depend on the LDR, resistor, and lighting. You may need to adjust this value after testing.
+
+## 5. Upload the code
+
+1. Install and open the Arduino IDE on your computer.
+2. Connect the Nano using its USB cable.
+3. Open `light_detection_alarm.ino`.
+4. In **Tools → Board**, choose **Arduino AVR Boards → Arduino Nano** (menu wording can vary by IDE version).
+5. In **Tools → Processor**, choose the processor/bootloader option that works for your Nano. Many Nano-compatible boards use **ATmega328P** or **ATmega328P (Old Bootloader)**.
+6. In **Tools → Port**, select the port for your connected Nano.
+7. Click **Upload**.
+8. Wait for the IDE to report that uploading is complete.
+
+If upload fails, check the USB cable, selected port, board, and processor/bootloader setting.
+
+## 6. Test the project
+
+1. Open **Tools → Serial Monitor**.
+2. Set the baud rate to **9600**.
+3. Observe the changing LDR readings.
+4. Shade the LDR with your hand, then expose it to brighter light.
+5. Note the readings in both conditions.
+6. If the buzzer activates in the opposite condition from what you want, adjust the comparison in the `if` statement.
+7. Change `threshold` from 500 to a value between the readings you observed in bright and dim conditions.
+
+With this wiring (LDR to 5V and 10 kΩ resistor from A0 to GND), the reading generally increases as light gets brighter. Actual values vary, so use the Serial Monitor rather than assuming a fixed number.
+
+## 7. Troubleshooting
+
+- **No readings:** Check that the A0 wire is connected to the shared LDR/resistor junction.
+- **Reading stays at 0 or 1023:** Recheck the voltage-divider wiring and make sure the A0 junction is not accidentally shorted to a power rail.
+- **Buzzer stays on or off:** Check the Serial Monitor and adjust the threshold.
+- **Buzzer does not sound:** Confirm that it is a passive piezo buzzer and that its positive lead is on D8 and negative lead on GND. A 3-pin module may require different wiring/code.
+- **Upload error:** Try the other Nano processor/bootloader option if the board is a compatible clone.
+
+## 8. Basic precautions
+
+- Disconnect USB power before changing connections.
+- Use only the Arduino's low-voltage 5 V supply for this circuit.
+- Do not connect 5V directly to GND.
+- Avoid shorting adjacent pins or breadboard power rails.
+- Do not force or sharply bend the LDR leads right next to the glass body.
+
+## 9. Project summary
+
+The Light Sensitive Analyzer demonstrates an LDR voltage divider, analog input reading, threshold comparison, and an audible output using an Arduino Nano.
